@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Generator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .form-section, .preview-section {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .form-section h2, .preview-section h2 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #555;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .portfolio {
+      text-align: center;
+    }
+
+    .portfolio img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #007bff;
+    }
+
+    .portfolio h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .portfolio p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .skills, .projects, .socials {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .skills span, .socials a {
+      display: inline-block;
+      background: #f1f1f1;
+      margin: 4px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .projects li {
+      margin: 6px 0;
+    }
+
+    .socials a {
+      color: #007bff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Portfolio Generator</h1>
+  <div class="container">
+    <div class="form-section">
+      <h2>Enter Your Details</h2>
+
+      <label>Upload Profile Picture:</label>
+      <input type="file" id="imageUpload" accept="image/*">
+
+      <label>Name:</label>
+      <input type="text" id="name">
+
+      <label>About:</label>
+      <textarea id="about"></textarea>
+
+      <label>Skills (comma separated):</label>
+      <input type="text" id="skills">
+
+      <label>Projects (comma separated):</label>
+      <input type="text" id="projects">
+
+      <label>Social Links (comma separated URLs):</label>
+      <input type="text" id="socials">
+
+      <button onclick="buildPortfolio()">Build Portfolio</button>
+    </div>
+
+    <div class="preview-section">
+      <h2>Live Portfolio Preview</h2>
+      <div id="portfolioPreview" class="portfolio">
+        <p>Fill in the form to see your portfolio here!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let uploadedImage = "";
+
+    document.getElementById("imageUpload").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedImage = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function buildPortfolio() {
+      const name = document.getElementById("name").value;
+      const about = document.getElementById("about").value;
+      const skills = document.getElementById("skills").value.split(",");
+      const projects = document.getElementById("projects").value.split(",");
+      const socials = document.getElementById("socials").value.split(",");
+
+      let portfolioHTML = `
+        ${uploadedImage ? `<img src="${uploadedImage}" alt="Profile Picture">` : ""}
+        <h2>${name || "Your Name"}</h2>
+        <p>${about || "A short description about yourself."}</p>
+
+        <div class="skills">
+          <h3>Skills</h3>
+          ${skills.map(skill => skill.trim() ? `<span>${skill.trim()}</span>` : "").join("")}
+        </div>
+
+        <div class="projects">
+          <h3>Projects</h3>
+          <ul>
+            ${projects.map(p => p.trim() ? `<li>${p.trim()}</li>` : "").join("")}
+          </ul>
+        </div>
+
+        <div class="socials">
+          <h3>Socials</h3>
+          ${socials.map(link => link.trim() ? `<a href="${link.trim()}" target="_blank">${link.trim()}</a>` : "").join("")}
+        </div>
+      `;
+
+      document.getElementById("portfolioPreview").innerHTML = portfolioHTML;
+    }
+  </script>
+</body>
+</html>
